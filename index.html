@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>📱 Mobailat API Documentation</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap');
+
+        :root {
+            --primary: #6366f1;
+            --primary-glow: rgba(99, 102, 241, 0.4);
+            --bg: #0f172a;
+            --surface: #1e293b;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --accent: #10b981;
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: var(--bg);
+            color: var(--text-main);
+            margin: 0;
+            padding: 0;
+            line-height: 1.6;
+            background-image: radial-gradient(circle at 15% 50%, rgba(99, 102, 241, 0.15), transparent 25%),
+                              radial-gradient(circle at 85% 30%, rgba(16, 185, 129, 0.1), transparent 25%);
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 50px;
+            animation: fadeInDown 0.8s ease-out;
+        }
+
+        h1 {
+            font-size: 3rem;
+            margin-bottom: 10px;
+            background: linear-gradient(to right, #818cf8, #34d399);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        p.subtitle {
+            color: var(--text-muted);
+            font-size: 1.2rem;
+        }
+
+        .endpoint-card {
+            background: rgba(30, 41, 59, 0.7);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 16px;
+            padding: 25px;
+            margin-bottom: 25px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            animation: fadeInUp 0.8s ease-out forwards;
+            opacity: 0;
+        }
+
+        .endpoint-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px var(--primary-glow);
+            border-color: rgba(99, 102, 241, 0.5);
+        }
+
+        .endpoint-title {
+            font-size: 1.4rem;
+            font-weight: 600;
+            margin-top: 0;
+            margin-bottom: 15px;
+            color: #fff;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .method-badge {
+            background: var(--accent);
+            color: #fff;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 800;
+            letter-spacing: 1px;
+        }
+
+        .url-box {
+            background: #000;
+            padding: 15px;
+            border-radius: 8px;
+            font-family: monospace;
+            color: #a5b4fc;
+            direction: ltr;
+            text-align: left;
+            overflow-x: auto;
+            border-left: 4px solid var(--primary);
+            position: relative;
+        }
+
+        .description {
+            color: var(--text-muted);
+            margin: 15px 0;
+            font-size: 1.1rem;
+        }
+
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Staggered animation delays */
+        .endpoint-card:nth-child(1) { animation-delay: 0.1s; }
+        .endpoint-card:nth-child(2) { animation-delay: 0.2s; }
+        .endpoint-card:nth-child(3) { animation-delay: 0.3s; }
+        .endpoint-card:nth-child(4) { animation-delay: 0.4s; }
+        .endpoint-card:nth-child(5) { animation-delay: 0.5s; }
+        .endpoint-card:nth-child(6) { animation-delay: 0.6s; }
+        .endpoint-card:nth-child(7) { animation-delay: 0.7s; }
+        .endpoint-card:nth-child(8) { animation-delay: 0.8s; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>📱 Mobailat API</h1>
+        <p class="subtitle">دليل استخدام الروابط (Documentation) لمطور التطبيق</p>
+    </header>
+
+    <!-- Brands -->
+    <div class="endpoint-card">
+        <h2 class="endpoint-title"><span class="method-badge">GET</span> جميع الماركات</h2>
+        <p class="description">استرجاع قائمة بجميع ماركات الموبايلات (Apple, Samsung, إلخ).</p>
+        <div class="url-box">/api/brands</div>
+    </div>
+
+    <!-- Devices by Brand -->
+    <div class="endpoint-card">
+        <h2 class="endpoint-title"><span class="method-badge">GET</span> موبايلات ماركة معينة</h2>
+        <p class="description">استرجاع جميع الموبايلات الخاصة بماركة محددة باستخدام الـ ID الخاص بها.</p>
+        <div class="url-box">/api/brands/apple-phones-48</div>
+    </div>
+
+    <!-- Device Details -->
+    <div class="endpoint-card">
+        <h2 class="endpoint-title"><span class="method-badge">GET</span> تفاصيل موبايل معين</h2>
+        <p class="description">استرجاع المواصفات الكاملة لموبايل معين.</p>
+        <div class="url-box">/api/devices/apple_iphone_13_pro_max-11089</div>
+    </div>
+
+    <!-- Quick Search -->
+    <div class="endpoint-card">
+        <h2 class="endpoint-title"><span class="method-badge">GET</span> البحث السريع</h2>
+        <p class="description">البحث عن موبايل بكتابة اسمه مباشرة.</p>
+        <div class="url-box">/api/search?query=iphone</div>
+    </div>
+
+    <!-- Advanced Search -->
+    <div class="endpoint-card">
+        <h2 class="endpoint-title"><span class="method-badge">GET</span> البحث المتقدم (بالفلاتر)</h2>
+        <p class="description">فلترة الموبايلات بالرام (بالميجابايت)، المساحة الدخلية (بالميجابايت)، السعر، والبطارية في نفس الوقت.</p>
+        <div class="url-box">/api/advanced-search?minRam=8000&minStorage=256000&minPrice=200</div>
+    </div>
+
+    <!-- Top Devices -->
+    <div class="endpoint-card">
+        <h2 class="endpoint-title"><span class="method-badge">GET</span> أشهر الموبايلات</h2>
+        <p class="description">استرجاع قائمة بأكثر 10 موبايلات بحثاً أو شيوعاً في الوقت الحالي.</p>
+        <div class="url-box">/api/top</div>
+    </div>
+
+    <!-- Deals -->
+    <div class="endpoint-card">
+        <h2 class="endpoint-title"><span class="method-badge">GET</span> عروض الموبايلات</h2>
+        <p class="description">استرجاع أحدث الخصومات والعروض المتاحة على الموبايلات حالياً.</p>
+        <div class="url-box">/api/deals</div>
+    </div>
+
+    <!-- Glossary -->
+    <div class="endpoint-card">
+        <h2 class="endpoint-title"><span class="method-badge">GET</span> قاموس المصطلحات</h2>
+        <p class="description">دليل بجميع المصطلحات التقنية في عالم الموبايلات مع شروحاتها.</p>
+        <div class="url-box">/api/glossary</div>
+    </div>
+
+</div>
+
+</body>
+</html>

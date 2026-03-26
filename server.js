@@ -5,9 +5,11 @@ const gsmarena = require('./index');
 const app = express();
 app.use(cors());
 
-// Health check endpoint
+const path = require('path');
+
+// Documentation endpoint
 app.get('/', (req, res) => {
-    res.json({ message: 'GSMArena API is running! 🚀' });
+    res.sendFile(path.join(__dirname, 'index.html'));
 });
 
 // Catalog routes
